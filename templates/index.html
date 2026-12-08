@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome to the Campus Bookstore</h1>
+  <p>Version 1: deployed with GitHub Actions.</p>
+
+  <form method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search by title">
+    <button type="submit">Search</button>
+  </form>
+
+  <ul>
+    {% for book in books %}
+      <li>
+        <a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a>
+        by {{ book.author }}, Rs {{ book.price }}
+      </li>
+    {% else %}
+      <li>No books match "{{ query }}".</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
