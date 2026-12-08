@@ -1,21 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Welcome to the Campus Bookstore</h1>
-  <p>Version 1: deployed with GitHub Actions.</p>
+  <section class="hero">
+    <h1>Welcome to the Campus Bookstore</h1>
+    <p>Version 2: updated automatically by the CI/CD pipeline.</p>
+    <form method="get">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search by title or author"
+             aria-label="Search by title or author">
+      <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        {% for name in categories %}
+          <option value="{{ name }}" {% if name == category %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </section>
 
-  <form method="get">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search by title">
-    <button type="submit">Search</button>
-  </form>
+  <p class="count">Showing {{ books|length }} book{{ "" if books|length == 1 else "s" }}</p>
 
-  <ul>
+  <div class="grid">
     {% for book in books %}
-      <li>
-        <a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a>
-        by {{ book.author }}, Rs {{ book.price }}
-      </li>
+      <a class="card" href="{{ url_for('book_detail', book_id=book.id) }}">
+        <span class="tag {{ book.category|lower }}">{{ book.category }}</span>
+        <h2>{{ book.title }}</h2>
+        <p class="author">{{ book.author }}</p>
+        <p class="price">Rs {{ book.price }}</p>
+      </a>
     {% else %}
-      <li>No books match "{{ query }}".</li>
+      <p>No books match your search. <a href="{{ url_for('home') }}">Show all books</a></p>
     {% endfor %}
-  </ul>
+  </div>
 {% endblock %}

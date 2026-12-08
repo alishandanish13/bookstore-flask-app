@@ -7,9 +7,13 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header><a href="{{ url_for('home') }}">Campus Bookstore</a></header>
+  <header>
+    <a class="brand" href="{{ url_for('home') }}">Campus Bookstore</a>
+    <span class="badge">Version 2</span>
+  </header>
   <main>
     {% block content %}{% endblock %}
   </main>
+  <footer>Deployed to Azure App Service with GitHub Actions</footer>
 </body>
 </html>
